@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 5 - Tajweed - Lesson 1 Quiz</title>
+
+<style>
+body {
+    font-family: 'Noto Sans Malayalam', 'Meera', sans-serif;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+#game-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+}
+.header-info {
+    color: #00796b;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+h2 {
+    color: #2c3e50;
+    margin-top: 5px;
+    border-bottom: 2px solid #009688;
+    padding-bottom: 10px;
+}
+.btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.start-btn {
+    background: #009688;
+    color: white;
+    font-weight: bold;
+}
+.start-btn:hover { background: #00796b; }
+
+.option-btn {
+    background: #f1f8f7;
+    border: 1px solid #cfd8dc;
+    text-align: right;
+    padding-right: 20px;
+}
+.option-btn:hover {
+    background: #e0f2f1;
+    border-color: #009688;
+}
+input {
+    width: 90%;
+    padding: 14px;
+    margin: 20px 0;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    text-align: center;
+}
+#info-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #546e7a;
+}
+#timer { color: #d32f2f; }
+.hidden { display: none; }
+
+.certificate {
+    background: #ffffff;
+    border: 5px double #009688;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 15px;
+    position: relative;
+}
+.certificate h3 { color: #00796b; margin-bottom: 20px; text-decoration: underline; }
+.cert-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 5px;
+    font-size: 18px;
+}
+.instruction-box {
+    background: #fff9c4;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #fbc02d;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #5d4037;
+}
+</style>
+</head>
+
+<body>
+<div id="game-box">
+
+<div id="start-screen">
+    <div class="header-info">തജ്‌വീദ് - പാർട്ട് 1</div>
+    <h2>ക്ലാസ് 5 | പാഠം ഒന്ന്</h2>
+    <p style="color: #666;">ഖൈറുൽ കലാം</p>
+    <input type="text" id="player-name" placeholder="നിങ്ങളുടെ പേര് ടൈപ്പ് ചെയ്യുക">
+    <button class="btn start-btn" onclick="startGame()">ക്വിസ് തുടങ്ങാം</button>
+</div>
+
+<div id="quiz-screen" class="hidden">
+    <div id="info-bar">
+        <span>ചോദ്യം: <span id="q-no"></span>/<span id="total-q"></span></span>
+        <span id="timer">⏱ <span id="seconds">0</span>s</span>
+    </div>
+    <div id="question" style="font-size:19px; font-weight:bold; margin-bottom:25px; text-align: right; line-height: 1.6;"></div>
+    <div id="options"></div>
+</div>
+
+<div id="error-screen" class="hidden">
+    <h2 style="color: #c62828;">ശ്രമം പരാജയപ്പെട്ടു!</h2>
+    <p id="fail-msg" style="font-size: 18px; margin: 20px 0;"></p>
+    <button class="btn start-btn" onclick="location.reload()">വീണ്ടും ശ്രമിക്കുക</button>
+</div>
+
+<div id="win-screen" class="hidden">
+    <h2 style="color: #2e7d32;">🎉 അഭിനന്ദനങ്ങൾ!</h2>
+    
+    <div class="certificate">
+        <h3>വിജയ സർട്ടിഫിക്കറ്റ്</h3>
+        <div class="cert-row"><span>പേര്:</span> <b id="final-name"></b></div>
+        <div class="cert-row"><span>തീയതി:</span> <b id="final-date"></b></div>
+        <div class="cert-row"><span>സമയം:</span> <b id="final-clock"></b></div>
+        <div class="cert-row"><span>എടുത്ത സമയം:</span> <b><span id="final-duration"></span> സെക്കൻഡ്</b></div>
+        <div style="margin-top: 15px; color: #00796b; font-weight: bold;">Class 5 part 1 Lesson 1 Passed Successfully</div>
+    </div>
+
+    <div class="instruction-box">
+        📸 ഇതിന്റെ സ്ക്രീൻഷോട്ട് എടുത്ത് ഉസ്താദിന് അയച്ചു കൊടുക്കുക.
+    </div>
+    
+    <button class="btn start-btn" style="margin-top:20px;" onclick="location.reload()">വീണ്ടും കളിക്കുക</button>
+</div>
+
+</div>
+
+<script>
+const quizData = [
+    { q: "ഖുർആനിന്റെ തോഴനോട് (കൂട്ടുകാരനോട്) സ്വർഗ്ഗത്തിൽ വെച്ച് എന്ത് ചെയ്യാനാണ് പറയപ്പെടുക?", a: "ഓതുക, കയറിക്കൊണ്ടിരിക്കുക", o: ["വിശ്രമിക്കുക", "ഓതുക, കയറിക്കൊണ്ടിരിക്കുക", "ഭക്ഷണം കഴിക്കുക"] },
+    { q: "സ്വർഗ്ഗത്തിൽ ഒരാളുടെ പദവി നിശ്ചയിക്കപ്പെടുന്നത് എവിടെ വെച്ചാണ്?", a: "അവസാനത്തെ ആയത്ത് ഓതി തീരുന്നിടത്ത്", o: ["അവസാനത്തെ ആയത്ത് ഓതി തീരുന്നിടത്ത്", "സ്വർഗ്ഗവാതിൽക്കൽ", "ആദ്യത്തെ ആയത്ത് ഓതുന്നിടത്ത്"] },
+    { q: "ദുനിയാവിൽ വെച്ച് ഖുർആൻ എങ്ങനെ പാരായണം ചെയ്യാനാണ് നബി(സ) നിർദ്ദേശിച്ചത്?", a: "സാവധാനം (തർതീൽ)", o: ["വേഗത്തിൽ", "സാവധാനം (തർതീൽ)", "ശബ്ദമില്ലാതെ"] },
+    { q: "അല്ലാഹുവിന്റെ വചനങ്ങൾക്ക് പറയുന്ന പേര്?", a: "കലാം", o: ["കലാം", "ഹദീസ്", "ഫിഖ്ഹ്"] },
+    { q: "നബി(സ)ക്ക് ഖുർആൻ എത്തിച്ചു കൊടുത്ത മലക്ക്?", a: "ജിബ്രീൽ (അ)", o: ["മീകാഈൽ (അ)", "ജിബ്രീൽ (അ)", "ഇസ്രാഫീൽ (അ)"] },
+    { q: "ഖുർആൻ നമുക്ക് ലഭിച്ചത് ഏത് വഴിയിലൂടെയാണ്?", a: "ഗുരുപരമ്പരയിലൂടെ", o: ["പുസ്തകക്കട വഴി", "സ്വയം പഠനത്തിലൂടെ", "ഗുരുപരമ്പരയിലൂടെ"] },
+    { q: "ഖുർആൻ എത്ര കാലം വരെ മാറ്റമില്ലാതെ നിലനിൽക്കും?", a: "അന്ത്യനാൾ വരെ", o: ["നൂറു വർഷം വരെ", "അന്ത്യനാൾ വരെ", "ആയിരം വർഷം വരെ"] },
+    { q: "ഖുർആൻ ആരുടെ വചനങ്ങളാണ്?", a: "അല്ലാഹുവിന്റെ", o: ["നബി(സ)യുടെ", "ജിബ്രീൽ (അ)ന്റെ", "അല്ലാഹുവിന്റെ"] },
+    { q: "ഖുർആൻ പാരായണവും പഠനവും എങ്ങനെയുള്ള സൽകർമ്മമാണ്?", a: "വളരെ മഹത്വമുള്ളത്", o: ["സാധാരണയുള്ളത്", "മഹത്വമില്ലാത്തത്", "വളരെ മഹത്വമുള്ളത്"] },
+    { q: "നിയമങ്ങൾ പാലിക്കാതെയുള്ള ഖുർആൻ പാരായണം എങ്ങനെയുള്ളതാണ്?", a: "കുറ്റകരമാണ്", o: ["കുറ്റകരമാണ്", "നല്ലതാണ്", "കുഴപ്പമില്ലാത്തതാണ്"] },
+    { q: "സത്യവിശ്വാസികൾ ഖുർആൻ പഠിക്കുമ്പോൾ എന്ത് മനസ്സിലാക്കിയിരിക്കണം?", a: "പ്രത്യേക നിയമങ്ങൾ (തജ്‌വീദ്)", o: ["ചരിത്രം മാത്രം", "പ്രത്യേക നിയമങ്ങൾ (തജ്‌വീദ്)", "ഭാഷ മാത്രം"] },
+    { q: "ഖുർആൻ പാരായണം ചെയ്യുമ്പോൾ മനസ്സിന്റെ അവസ്ഥ എങ്ങനെയായിരിക്കണം?", a: "ഭക്തിയോടെ (ഖുശൂഅ്)", o: ["അശ്രദ്ധയോടെ", "ഭക്തിയോടെ (ഖുശൂഅ്)", "വേഗത്തിൽ"] },
+    { q: "ഖുർആൻ പഠിപ്പിച്ചു തന്ന ഗുരുക്കന്മാരുടെ ശൃംഖലയെ എന്ത് വിളിക്കുന്നു?", a: "സനദ് / ഗുരുപരമ്പര", o: ["സനദ് / ഗുരുപരമ്പര", "കഥകൾ", "പുസ്തകങ്ങൾ"] },
+    { q: "നബി(സ)യിൽ നിന്ന് ഖുർആൻ നേരിട്ട് പഠിച്ചത് ആര്?", a: "സ്വഹാബികൾ", o: ["താബിഉകൾ", "ഇമാമുകൾ", "സ്വഹാബികൾ"] },
+    { q: "സ്വഹാബികളിൽ നിന്ന് ഖുർആൻ പഠിച്ചവർ ആര്?", a: "താബിഉകൾ", o: ["നബിമാർ", "താബിഉകൾ", "മലക്കുകൾ"] },
+    { q: "ഖുർആനിലെ ആശയങ്ങൾ എങ്ങനെയാണ് നിലനിൽക്കുന്നത്?", a: "ആശയ സമ്പൂർണ്ണമായി", o: ["അപൂർണ്ണമായി", "മാറ്റങ്ങളോടെ", "ആശയ സമ്പൂർണ്ണമായി"] },
+    { q: "ഖുർആൻ എഴുതുന്നതിനും പാരായണം ചെയ്യുന്നതിനും എന്തുണ്ട്?", a: "പ്രത്യേകതകൾ നിറഞ്ഞ നിയമങ്ങൾ", o: ["നിയമങ്ങൾ ഒന്നുമില്ല", "പ്രത്യേകതകൾ നിറഞ്ഞ നിയമങ്ങൾ", "സാധാരണ നിയമങ്ങൾ"] },
+    { q: "വിശുദ്ധ ഖുർആനിനെ നാം എന്തിന്റെ വിചാരത്തോടെ കാണണം?", a: "അല്ലാഹുവിന്റെ കൽപ്പനകൾ", o: ["മനുഷ്യന്റെ വാക്കുകൾ", "അല്ലാഹുവിന്റെ കൽപ്പനകൾ", "ഒരു കഥാപുസ്തകം"] },
+    { q: "ഖുർആനിന്റെ സംരക്ഷണം അല്ലാഹു ഏറ്റെടുത്തിട്ടുണ്ടോ?", a: "അതെ", o: ["ഇല്ല", "അതെ", "നിശ്ചയമില്ല"] },
+    { q: "ഖൈറുൽ കലാം എന്നാൽ എന്ത്?", a: "ഏറ്റവും നല്ല വചനം", o: ["ഏറ്റവും വലിയ ഗ്രന്ഥം", "ഏറ്റവും നല്ല വചനം", "പഴയ വചനം"] },
+    { q: "ഖുർആൻ പാരായണം ചെയ്യുമ്പോൾ അക്ഷരങ്ങൾ എങ്ങനെ ഉച്ചരിക്കണം?", a: "സ്ഫുടതയോടെ (മഖ്‌റജ് പാലിച്ച്)", o: ["വേഗത്തിൽ", "സ്ഫുടതയോടെ (മഖ്‌റജ് പാലിച്ച്)", "ഇഷ്ടമുള്ളത് പോലെ"] },
+    { q: "ഖുർആൻ പഠനം എന്തിനുള്ള വഴിയാണ്?", a: "അറിവിനും സ്വർഗ്ഗപദവിക്കും", o: ["അറിവിനും സ്വർഗ്ഗപദവിക്കും", "സമ്പാദ്യത്തിന്", "പ്രശസ്തിക്ക്"] },
+    { q: "ഖുർആനിൽ മനുഷ്യർക്ക് മാറ്റം വരുത്താൻ സാധിക്കുമോ?", a: "ഒരിക്കലും സാധിക്കില്ല", o: ["ചിലപ്പോൾ സാധിക്കും", "ഒരിക്കലും സാധിക്കില്ല", "പണ്ഡിതന്മാർക്ക് സാധിക്കും"] },
+    { q: "ഖുർആൻ പാരായണം ചെയ്യുന്ന ആളുടെ പദവി ഉയരുന്നത് എവിടെയാണ്?", a: "പരലോകത്ത് (സ്വർഗ്ഗത്തിൽ)", o: ["ഇവിടെ മാത്രം", "പരലോകത്ത് (സ്വർഗ്ഗത്തിൽ)", "മണ്ണിൽ"] },
+    { q: "നമ്മുടെ ജീവിതം എങ്ങനെയായിരിക്കണം?", a: "ഖുർആൻ നിയമങ്ങൾ പാലിച്ചുകൊണ്ട്", o: ["ഖുർആൻ നിയമങ്ങൾ പാലിച്ചുകൊണ്ട്", "ഇഷ്ടം പോലെ", "നിയമങ്ങൾ ഇല്ലാതെ"] }
+];
+
+
+let currentIndex = 0;
+let secondsElapsed = 0;
+let timerInterval;
+let playerName = "";
+
+function shuffle(array) {
+    return array.sort(() => Math.random() - 0.5);
+}
+
+function startGame() {
+    playerName = document.getElementById("player-name").value.trim();
+    if (!playerName) {
+        alert("ദയവായി പേര് ടൈപ്പ് ചെയ്യുക!");
+        return;
+    }
+    
+    shuffle(quizData);
+    currentIndex = 0;
+    secondsElapsed = 0;
+    
+    // ആകെ ചോദ്യങ്ങളുടെ എണ്ണം ഇവിടെ കാണിക്കുന്നു
+    document.getElementById("total-q").innerText = quizData.length;
+    
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("quiz-screen").classList.remove("hidden");
+    
+    timerInterval = setInterval(() => {
+        secondsElapsed++;
+        document.getElementById("seconds").innerText = secondsElapsed;
+    }, 1000);
+    
+    showQuestion();
+}
+
+function showQuestion() {
+    let q = quizData[currentIndex];
+    document.getElementById("q-no").innerText = currentIndex + 1;
+    document.getElementById("question").innerText = q.q;
+    
+    let optDiv = document.getElementById("options");
+    optDiv.innerHTML = "";
+    
+    let options = [...q.o];
+    shuffle(options);
+    
+    options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.className = "btn option-btn";
+        btn.innerText = opt;
+        btn.onclick = () => {
+            if (opt === q.a) {
+                currentIndex++;
+                if (currentIndex < quizData.length) showQuestion();
+                else showWin();
+            } else {
+                gameOver(q.a);
+            }
+        };
+        optDiv.appendChild(btn);
+    });
+}
+
+function gameOver(correct) {
+    clearInterval(timerInterval);
+    document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("error-screen").classList.remove("hidden");
+    document.getElementById("fail-msg").innerHTML = `തെറ്റായ ഉത്തരം! <br><br> ശരിയായ ഉത്തരം: <br> <b style="color:#009688;">${correct}</b>`;
+}
+
+function showWin() {
+    clearInterval(timerInterval);
+    
+    let now = new Date();
+    let dateStr = now.toLocaleDateString('ml-IN');
+    let timeStr = now.toLocaleTimeString('ml-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+    document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("win-screen").classList.remove("hidden");
+    
+    document.getElementById("final-name").innerText = playerName;
+    document.getElementById("final-date").innerText = dateStr;
+    document.getElementById("final-clock").innerText = timeStr;
+    document.getElementById("final-duration").innerText = secondsElapsed;
+}
+</script>
+
+</body>
+</html>
